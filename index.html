@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinematic Car Reveal</title>
+  <meta name="description" content="A new era of precision, performance, and elegance.">
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <p>Loading Experience <span id="progress">0%</span></p>
+    </div>
+  </div>
+
+  <main>
+    <!-- Phase 1: Pure Animation Track -->
+    <!-- Contains ONLY the car animation. No text. -->
+    <section id="reveal-track">
+      <canvas id="car-canvas"></canvas>
+      <div class="scroll-indicator">Scroll to Reveal</div>
+    </section>
+
+    <!-- Phase 2: Content Flow -->
+    <!-- Visible only after animation completes and user scrolls past the track -->
+    <div id="content-flow">
+
+      <!-- SECTION 1: HERO TEXT (Appears first after scroll) -->
+      <section class="content-block" id="section-hero">
+        <div class="container">
+          <h1>Designed to Move You</h1>
+          <h2>A new era of precision, performance, and elegance.</h2>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PERFORMANCE -->
+      <section class="content-block" id="section-performance">
+        <div class="container split-layout">
+          <div class="text-col">
+            <h2>Crafted for Performance</h2>
+            <p>Every curve is engineered with purpose. From aerodynamic efficiency to seamless motion, the vehicle is
+              designed to deliver an uncompromising driving experience.</p>
+            <ul class="highlights">
+              <li>Precision engineering</li>
+              <li>Advanced aerodynamics</li>
+              <li>Intelligent design</li>
+            </ul>
+          </div>
+          <!-- Visual col or image can go here if needed -->
+        </div>
+      </section>
+
+      <!-- SECTION 3: TECHNOLOGY -->
+      <section class="content-block" id="section-tech">
+        <div class="container">
+          <h2>Technology That Anticipates You</h2>
+          <div class="cards-row">
+            <div class="tech-card">
+              <h3>Smart Control</h3>
+              <p>Intuitive digital controls</p>
+            </div>
+            <div class="tech-card">
+              <h3>Connected Drive</h3>
+              <p>Seamless connectivity</p>
+            </div>
+            <div class="tech-card">
+              <h3>Safety First</h3>
+              <p>Intelligent protection systems</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: FUTURE (CTA) -->
+      <section class="content-block" id="section-future">
+        <div class="container center-content">
+          <h2>Experience the Future of Motion</h2>
+          <p>Innovation meets elegance in a vehicle designed for those who demand more.</p>
+          <div class="cta-group">
+            <a href="#" class="btn-primary">Request a Demo</a>
+            <a href="#" class="btn-secondary">Download Brochure</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 Luxury Automotive. All rights reserved.</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

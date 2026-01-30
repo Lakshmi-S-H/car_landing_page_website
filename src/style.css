@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg-start: #0b0d10;
+  --bg-end: #12151a;
+  --text-primary: #e6e6e6;
+  --text-secondary: #a0a0a0;
+  --accent-red: #d32f2f;
+  --accent-glow: rgba(211, 47, 47, 0.4);
+  --font-main: 'Outfit', sans-serif;
+  --track-height: 500vh;
+  /* Length of the scroll animation phase */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(to bottom, var(--bg-start), var(--bg-end));
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* LOADER */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-start);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 255, 255, 0.05);
+  border-top-color: var(--accent-red);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#loader p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* PHASE 1: ANIMATION TRACK */
+#reveal-track {
+  position: relative;
+  height: var(--track-height);
+  width: 100%;
+  background-color: var(--bg-start);
+  /* Ensure opaque background */
+}
+
+#car-canvas {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  animation: fadePulse 3s infinite;
+  position: sticky;
+  /* Make it stick with the canvas */
+  top: 90vh;
+  /* Hack to keep it at bottom of viewport while sticky */
+  z-index: 5;
+}
+
+@keyframes fadePulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* PHASE 2: CONTENT FLOW */
+#content-flow {
+  position: relative;
+  z-index: 10;
+  background: var(--bg-end);
+  /* Cover the canvas when scrolling up */
+  box-shadow: 0 -50px 100px rgba(0, 0, 0, 0.8);
+  /* Smooth shadow transition */
+}
+
+.content-block {
+  min-height: 80vh;
+  /* Give space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* TYPOGRAPHY & ELEMENTS */
+h1 {
+  font-size: clamp(3rem, 5vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #fff, #bbb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+/* Specific Section Styles */
+#section-hero .container {
+  text-align: center;
+}
+
+#section-performance .split-layout {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+#section-performance .text-col {
+  flex: 1;
+}
+
+.highlights {
+  list-style: none;
+  margin-top: 2rem;
+}
+
+.highlights li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.highlights li::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-red);
+  border-radius: 50%;
+  margin-right: 15px;
+  box-shadow: 0 0 10px var(--accent-red);
+}
+
+.cards-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+.tech-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  flex: 1;
+  min-width: 250px;
+  max-width: 350px;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-10px);
+}
+
+#section-future .center-content {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.cta-group {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-primary {
+  padding: 18px 40px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid var(--accent-red);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-red);
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+
+.btn-secondary {
+  padding: 18px 40px;
+  color: #ccc;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  border-radius: 50px;
+  transition: color 0.3s ease;
+}
+
+.btn-secondary:hover {
+  color: #fff;
+}
+
+footer {
+  padding: 50px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+  background-color: #050505;
+}
+
+@media (max-width: 768px) {
+  #section-performance .split-layout {
+    flex-direction: column;
+  }
+
+  .cta-group {
+    flex-direction: column;
+  }
+}
